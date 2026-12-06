@@ -106,10 +106,10 @@
 <p class="lead">Cam, ayna, çerçeve, sineklik ve atölye çalışmalarından <strong>toplam 191 gerçek fotoğraf</strong>. Kategoriyi seçin, fotoğrafa dokunarak büyütün ve diğer fotoğraflara geçin.</p>
 </section>
 <section class="section"><div class="container">
-<nav class="gallery-tabs" aria-label="Fotoğraf kategorileri"><a href="/galeri/?kategori=cam" data-category="cam" class="active" aria-current="page">Cam (21)</a>
-<a href="/galeri/?kategori=ayna" data-category="ayna">Ayna (10)</a>
-<a href="/galeri/?kategori=cerceve" data-category="cerceve">Çerçeve (134)</a>
-<a href="/galeri/?kategori=sineklik" data-category="sineklik">Sineklik (10)</a>
+<nav class="gallery-tabs" aria-label="Fotoğraf kategorileri"><a href="/cam/" data-category="cam" class="active" aria-current="page">Cam (21)</a>
+<a href="/ayna/" data-category="ayna">Ayna (14)</a>
+<a href="/cerceve/" data-category="cerceve">Çerçeve (134)</a>
+<a href="/sineklik/" data-category="sineklik">Sineklik (10)</a>
 <a href="/galeri/?kategori=atolye" data-category="atolye">Atölye (12)</a></nav>
 <h2 id="gallery-title" class="section-title">Cam Fotoğrafları</h2>
 <p class="lead" id="gallery-count">21 cam fotoğrafı · Farklı ürün grupları için kategori seçin.</p>
@@ -147,7 +147,7 @@
  const kinds=['cam','ayna','cerceve','sineklik','atolye'];
  const current=()=>{const p=new URLSearchParams(location.search).get('kategori');return kinds.includes(p)?p:'cam';};
  function show(category){renderGallery(category);document.querySelectorAll('[data-category]').forEach(a=>{const yes=a.dataset.category===category;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
- document.querySelectorAll('[data-category]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();const cat=this.dataset.category;history.pushState({},'', '/galeri/?kategori='+encodeURIComponent(cat));show(cat);window.scrollTo({top:0,behavior:'smooth'})}));
+ document.querySelectorAll('[data-category]').forEach(a=>a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const cat=this.dataset.category;history.pushState({},'', '/galeri/?kategori='+encodeURIComponent(cat));show(cat);window.scrollTo({top:0,behavior:'smooth'})}));
  window.addEventListener('popstate',()=>show(current()));
  document.getElementById('menuToggle')?.addEventListener('click',function(){const n=document.getElementById('mainNav');const open=n.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false')});
  initPhotoDialog();
